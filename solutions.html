@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions | Business Bot Studios</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .solution-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+
+        .solution-list {
+            list-style: none;
+        }
+
+        .solution-list li {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .solution-list li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            display: block;
+        }
+
+        .solution-list li a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .solution-list li span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 992px) {
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="main-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">BUSINESS BOT STUDIOS</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="services.html">Services <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="dropdown">
+                        <ul class="menu-col">
+                            <li><a href="services.html#ai-automation">AI Automation</a></li>
+                            <li><a href="services.html#crm">CRM Systems</a></li>
+                            <li><a href="services.html#lead-gen">Lead Gen Systems</a></li>
+                            <li><a href="services.html#chatbots">AI Chatbots</a></li>
+                            <li><a href="services.html#custom">Custom AI Tools</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="solutions.html" class="active">Solutions <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="mega-menu">
+                        <div class="menu-col">
+                            <h4>By Industry</h4>
+                            <ul>
+                                <li><a href="solutions.html#real-estate">Real Estate</a></li>
+                                <li><a href="solutions.html#ecommerce">E-commerce</a></li>
+                                <li><a href="solutions.html#healthcare">Healthcare</a></li>
+                                <li><a href="solutions.html#legal">Legal</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Business Size</h4>
+                            <ul>
+                                <li><a href="solutions.html#startup">Startup / Small</a></li>
+                                <li><a href="solutions.html#mid-market">Mid-Market</a></li>
+                                <li><a href="solutions.html#enterprise">Enterprise</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Goal</h4>
+                            <ul>
+                                <li><a href="solutions.html#revenue">Revenue Growth</a></li>
+                                <li><a href="solutions.html#cost">Cost Reduction</a></li>
+                                <li><a href="solutions.html#loyalty">Customer Loyalty</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="height: 40vh;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Enterprise <span style="color: var(--primary)">Solutions.</span></h1>
+                    <p>Strategic automation architecture mapped to your business objectives.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="solutions-section">
+            <div class="container">
+                <div class="solutions-grid">
+                    <div class="glass-card solution-card">
+                        <h3>By Industry</h3>
+                        <ul class="solution-list">
+                            <li><a href="#">Real Estate <span>Automated lead follow-ups and property
+                                        matching.</span></a></li>
+                            <li><a href="#">E-commerce <span>Inventory syncing and 24/7 AI support agents.</span></a>
+                            </li>
+                            <li><a href="#">Healthcare <span>Patient scheduling and automated intake forms.</span></a>
+                            </li>
+                            <li><a href="#">Legal <span>Document analysis and automated client onboarding.</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-card solution-card">
+                        <h3>By Business Size</h3>
+                        <ul class="solution-list">
+                            <li><a href="#">Startup / Small <span>Lean automation to maximize small team
+                                        output.</span></a></li>
+                            <li><a href="#">Mid-Market <span>Scaling operations without linear headcount
+                                        growth.</span></a></li>
+                            <li><a href="#">Enterprise <span>Seamless legacy system integration and AI
+                                        security.</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="glass-card solution-card">
+                        <h3>By Goal</h3>
+                        <ul class="solution-list">
+                            <li><a href="#">Revenue Growth <span>Boosting conversions with AI sales agents.</span></a>
+                            </li>
+                            <li><a href="#">Cost Reduction <span>Eliminating expensive manual data entry.</span></a>
+                            </li>
+                            <li><a href="#">Customer Loyalty <span>Instant responses and personalized
+                                        experiences.</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/background.js" type="module"></script>
+    <script src="scripts/main.js" type="module"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

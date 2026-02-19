@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Business Bot Studios</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 2px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="main-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">BUSINESS BOT STUDIOS</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="services.html">Services <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="dropdown">
+                        <ul class="menu-col">
+                            <li><a href="services.html#ai-automation">AI Automation</a></li>
+                            <li><a href="services.html#crm">CRM Systems</a></li>
+                            <li><a href="services.html#lead-gen">Lead Gen Systems</a></li>
+                            <li><a href="services.html#chatbots">AI Chatbots</a></li>
+                            <li><a href="services.html#custom">Custom AI Tools</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="solutions.html">Solutions <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="mega-menu">
+                        <div class="menu-col">
+                            <h4>By Industry</h4>
+                            <ul>
+                                <li><a href="solutions.html#real-estate">Real Estate</a></li>
+                                <li><a href="solutions.html#ecommerce">E-commerce</a></li>
+                                <li><a href="solutions.html#healthcare">Healthcare</a></li>
+                                <li><a href="solutions.html#legal">Legal</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Business Size</h4>
+                            <ul>
+                                <li><a href="solutions.html#startup">Startup / Small</a></li>
+                                <li><a href="solutions.html#mid-market">Mid-Market</a></li>
+                                <li><a href="solutions.html#enterprise">Enterprise</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Goal</h4>
+                            <ul>
+                                <li><a href="solutions.html#revenue">Revenue Growth</a></li>
+                                <li><a href="solutions.html#cost">Cost Reduction</a></li>
+                                <li><a href="solutions.html#loyalty">Customer Loyalty</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="height: 50vh;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>The Architects of <span style="color: var(--primary)">Efficiency.</span></h1>
+                    <p>We are a specialized team of AI engineers and process designers dedicated to scaling businesses
+                        through intelligent systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <!-- ... existing about content ... -->
+                <div class="about-grid">
+                    <div class="glass-card">
+                        <h2 style="margin-bottom: 1.5rem;">Our Mission</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">At Business Bot Studios, we believe
+                            that human potential is best realized when freed from repetitive tasks. Our mission is to
+                            bridge the gap between complex AI technology and practical business growth.</p>
+                    </div>
+                    <div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <h2>50+</h2>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Systems Deployed</p>
+                            </div>
+                            <div class="stat-item">
+                                <h2>$10M+</h2>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Revenue Impact</p>
+                            </div>
+                            <div class="stat-item">
+                                <h2>15k+</h2>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Hours Saved</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Meet the Team</h2>
+                    <p>The minds behind your automation strategy.</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="glass-card team-card">
+                        <div class="team-avatar"><i data-lucide="user" style="width: 48px; opacity: 0.3;"></i></div>
+                        <h4>Alex Rivet</h4>
+                        <p style="color: var(--primary); font-size: 0.8rem; text-transform: uppercase;">Founder & CEO
+                        </p>
+                    </div>
+                    <div class="glass-card team-card">
+                        <div class="team-avatar"><i data-lucide="code" style="width: 48px; opacity: 0.3;"></i></div>
+                        <h4>Sarah Chen</h4>
+                        <p style="color: var(--primary); font-size: 0.8rem; text-transform: uppercase;">CTO</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/background.js" type="module"></script>
+    <script src="scripts/main.js" type="module"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

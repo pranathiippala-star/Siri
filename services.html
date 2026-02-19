@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Business Bot Studios</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="main-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">BUSINESS BOT STUDIOS</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="services.html" class="active">Services <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="dropdown">
+                        <ul class="menu-col">
+                            <li><a href="services.html#ai-automation">AI Automation</a></li>
+                            <li><a href="services.html#crm">CRM Systems</a></li>
+                            <li><a href="services.html#lead-gen">Lead Gen Systems</a></li>
+                            <li><a href="services.html#chatbots">AI Chatbots</a></li>
+                            <li><a href="services.html#custom">Custom AI Tools</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="solutions.html">Solutions <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="mega-menu">
+                        <div class="menu-col">
+                            <h4>By Industry</h4>
+                            <ul>
+                                <li><a href="solutions.html#real-estate">Real Estate</a></li>
+                                <li><a href="solutions.html#ecommerce">E-commerce</a></li>
+                                <li><a href="solutions.html#healthcare">Healthcare</a></li>
+                                <li><a href="solutions.html#legal">Legal</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Business Size</h4>
+                            <ul>
+                                <li><a href="solutions.html#startup">Startup / Small</a></li>
+                                <li><a href="solutions.html#mid-market">Mid-Market</a></li>
+                                <li><a href="solutions.html#enterprise">Enterprise</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Goal</h4>
+                            <ul>
+                                <li><a href="solutions.html#revenue">Revenue Growth</a></li>
+                                <li><a href="solutions.html#cost">Cost Reduction</a></li>
+                                <li><a href="solutions.html#loyalty">Customer Loyalty</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="height: 60vh;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Our <span style="color: var(--primary)">Expertise</span></h1>
+                    <p>Technically superior automation systems designed for exponential scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-detail">
+            <div class="container">
+                <div id="chatbots" class="glass-card service-block" style="margin-bottom: 4rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                        <div>
+                            <div class="service-icon"><i data-lucide="bot"></i></div>
+                            <h2>AI Chatbots & Virtual Assistants</h2>
+                            <p style="margin-bottom: 2rem;">Automate your customer service, lead qualification, and
+                                internal support with LLM-powered agents that understand context and nuance.</p>
+                            <ul style="list-style: none; color: var(--text-muted);">
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> 24/7 Multi-channel deployment
+                                </li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> Semantic memory & RAG
+                                    integration</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> Seamless human-handoff</li>
+                            </ul>
+                        </div>
+                        <div class="workflow-viz"
+                            style="background: var(--glass-bg); height: 300px; border-radius: 20px; border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                            <svg width="200" height="100" viewBox="0 0 200 100">
+                                <circle cx="50" cy="50" r="10" fill="var(--primary)">
+                                    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+                                </circle>
+                                <path d="M60 50 L140 50" stroke="var(--primary)" stroke-dasharray="5,5">
+                                    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1s"
+                                        repeatCount="indefinite" />
+                                </path>
+                                <circle cx="150" cy="50" r="10" fill="var(--secondary)" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="crm" class="glass-card service-block" style="margin-bottom: 4rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                        <div style="order: 2;">
+                            <div class="service-icon"><i data-lucide="database"></i></div>
+                            <h2>Automated CRM Systems</h2>
+                            <p style="margin-bottom: 2rem;">Stop losing leads in the cracks. Build a self-driving CRM
+                                that updates itself, scores leads, and triggers perfect follow-ups.</p>
+                            <ul style="list-style: none; color: var(--text-muted);">
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> HubSpot & Salesforce
+                                    automations</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> Predictive lead scoring</li>
+                                <li style="margin-bottom: 0.5rem;"><i data-lucide="check"
+                                        style="width: 16px; color: var(--primary);"></i> Automated deal progression</li>
+                            </ul>
+                        </div>
+                        <div class="workflow-viz"
+                            style="background: var(--glass-bg); height: 300px; border-radius: 20px; border: 1px solid var(--glass-border); order: 1;">
+                            <div style="padding: 2rem;">
+                                <div
+                                    style="height: 10px; width: 80%; background: var(--glass-border); border-radius: 5px; margin-bottom: 1rem;">
+                                    <div
+                                        style="height: 100%; width: 60%; background: var(--primary); border-radius: 5px;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="height: 10px; width: 60%; background: var(--glass-border); border-radius: 5px; margin-bottom: 1rem;">
+                                    <div
+                                        style="height: 100%; width: 40%; background: var(--secondary); border-radius: 5px;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="height: 10px; width: 90%; background: var(--glass-border); border-radius: 5px;">
+                                    <div
+                                        style="height: 100%; width: 85%; background: var(--primary); border-radius: 5px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <!-- Simplified footer for consistency -->
+        <div class="container" style="text-align: center; color: var(--text-muted); padding: 5rem 0;">
+            <p>&copy; 2026 Business Bot Studios. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/background.js" type="module"></script>
+    <script src="scripts/main.js" type="module"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

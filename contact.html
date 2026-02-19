@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Business Bot Studios</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 10px;
+            color: white;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .info-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="main-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">BUSINESS BOT STUDIOS</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="services.html">Services <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="dropdown">
+                        <ul class="menu-col">
+                            <li><a href="services.html#ai-automation">AI Automation</a></li>
+                            <li><a href="services.html#crm">CRM Systems</a></li>
+                            <li><a href="services.html#lead-gen">Lead Gen Systems</a></li>
+                            <li><a href="services.html#chatbots">AI Chatbots</a></li>
+                            <li><a href="services.html#custom">Custom AI Tools</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="solutions.html">Solutions <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="mega-menu">
+                        <div class="menu-col">
+                            <h4>By Industry</h4>
+                            <ul>
+                                <li><a href="solutions.html#real-estate">Real Estate</a></li>
+                                <li><a href="solutions.html#ecommerce">E-commerce</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Business Size</h4>
+                            <ul>
+                                <li><a href="solutions.html#startup">Startup</a></li>
+                                <li><a href="solutions.html#enterprise">Enterprise</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="min-height: 40vh; height: auto; padding-top: 150px;">
+            <div class="container">
+                <div class="hero-content" style="text-align: left; margin: 0;">
+                    <h1 style="font-size: 3.5rem;">Let's Build the <span style="color: var(--primary)">Future.</span>
+                    </h1>
+                    <p style="margin: 1rem 0; font-size: 1.1rem;">Ready to automate your operations? Our strategists are
+                        standing by.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="glass-card">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label>Work Email</label>
+                                <input type="email" placeholder="john@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea rows="4" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon"><i data-lucide="mail"></i></div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p style="color: var(--text-muted);">hello@businessbotstudios.com</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i data-lucide="calendar"></i></div>
+                            <div>
+                                <h4>Booking</h4>
+                                <a href="#" class="btn btn-outline">Schedule on Calendly</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/background.js" type="module"></script>
+    <script src="scripts/main.js" type="module"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

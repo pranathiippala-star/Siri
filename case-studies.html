@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | Business Bot Studios</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.161.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .filter-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .metric-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 242, 255, 0.1);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header id="main-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">BUSINESS BOT STUDIOS</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="services.html">Services <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="dropdown">
+                        <ul class="menu-col">
+                            <li><a href="services.html#ai-automation">AI Automation</a></li>
+                            <li><a href="services.html#crm">CRM Systems</a></li>
+                            <li><a href="services.html#lead-gen">Lead Gen Systems</a></li>
+                            <li><a href="services.html#chatbots">AI Chatbots</a></li>
+                            <li><a href="services.html#custom">Custom AI Tools</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="has-mega">
+                    <a href="solutions.html">Solutions <i data-lucide="chevron-down"
+                            style="width: 14px; vertical-align: middle;"></i></a>
+                    <div class="mega-menu">
+                        <div class="menu-col">
+                            <h4>By Industry</h4>
+                            <ul>
+                                <li><a href="solutions.html#real-estate">Real Estate</a></li>
+                                <li><a href="solutions.html#ecommerce">E-commerce</a></li>
+                                <li><a href="solutions.html#healthcare">Healthcare</a></li>
+                                <li><a href="solutions.html#legal">Legal</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Business Size</h4>
+                            <ul>
+                                <li><a href="solutions.html#startup">Startup / Small</a></li>
+                                <li><a href="solutions.html#mid-market">Mid-Market</a></li>
+                                <li><a href="solutions.html#enterprise">Enterprise</a></li>
+                            </ul>
+                        </div>
+                        <div class="menu-col">
+                            <h4>By Goal</h4>
+                            <ul>
+                                <li><a href="solutions.html#revenue">Revenue Growth</a></li>
+                                <li><a href="solutions.html#cost">Cost Reduction</a></li>
+                                <li><a href="solutions.html#loyalty">Customer Loyalty</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="case-studies.html" class="active">Case Studies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="height: 50vh;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Proof of <span style="color: var(--primary)">Impact.</span></h1>
+                    <p>Real-world results for global brands scaling through automation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cases" style="padding-top: 0;">
+            <div class="container">
+                <div class="filter-nav">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">E-commerce</button>
+                    <button class="filter-btn">SaaS</button>
+                    <button class="filter-btn">Healthcare</button>
+                </div>
+
+                <div class="case-grid">
+                    <div class="glass-card">
+                        <div
+                            style="height: 200px; background: var(--glass-bg); border-radius: 10px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="shopping-cart" style="width: 48px; opacity: 0.2;"></i>
+                        </div>
+                        <span
+                            style="font-size: 0.8rem; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase;">E-commerce</span>
+                        <h3 style="margin: 0.5rem 0 1rem;">ScaleBot Implementation</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Automated 85% of customer support
+                            queries for a 7-figure fashion brand.</p>
+                        <div class="metric-badge">
+                            <i data-lucide="trending-up" style="width: 16px;"></i>
+                            +42% Conversion
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div
+                            style="height: 200px; background: var(--glass-bg); border-radius: 10px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <i data-lucide="activity" style="width: 48px; opacity: 0.2;"></i>
+                        </div>
+                        <span
+                            style="font-size: 0.8rem; color: var(--secondary); letter-spacing: 0.1em; text-transform: uppercase;">Healthcare</span>
+                        <h3 style="margin: 0.5rem 0 1rem;">MedSync CRM</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Patient intake automation reducing wait
+                            times and manual entry by 70%.</p>
+                        <div class="metric-badge" style="color: var(--secondary); background: rgba(112, 0, 255, 0.1);">
+                            <i data-lucide="clock" style="width: 16px;"></i>
+                            -20h Weekly saved
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/background.js" type="module"></script>
+    <script src="scripts/main.js" type="module"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
